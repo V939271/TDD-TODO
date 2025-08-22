@@ -1,25 +1,16 @@
-import logo from './logo.svg';
+import TaskInput from './components/TaskInput';
+import TaskList from './components/TaskList';
+import useTodos from './hooks/useTodos';
 import './App.css';
 
-function App() {
+export default function App() {
+  const { todos, addTodo, toggleTodo, removeTodo } = useTodos();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <main>
+      <h1>To-Do</h1>
+      <TaskInput onAdd={addTodo} />
+      <TaskList items={todos} onToggle={toggleTodo} onRemove={removeTodo} />
+    </main>
   );
 }
-
-export default App;
