@@ -1,70 +1,90 @@
-# Getting Started with Create React App
+Run Locally
+To run this project on your local system:
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Clone the repository
+git clone https://github.com/V939271/TDD-TODO.git
+cd TDD-TODO
 
-## Available Scripts
+# Install dependencies
+npm install
 
-In the project directory, you can run:
+# Start the development server
+npm start
 
-### `npm start`
+# Run test cases (Jest + React Testing Library)
+npm test
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# Build for production
+npm run build
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
 
-### `npm test`
+Application Architecture
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+This project is built with React, using Hooks, Context API, and Test-Driven Development (TDD) with Jest + React Testing Library.
 
-### `npm run build`
+src/
+ ├─ components/
+ │   ├─ TaskInput.jsx       # Input field + button for adding tasks
+ │   ├─ TaskItem.jsx        # Represents a single task with toggle/remove
+ │   ├─ TaskList.jsx        # Displays all tasks or "No tasks" message
+ │   └─ *.test.jsx          # Unit tests for each component
+ │
+ ├─ hooks/
+ │   ├─ useTodos.js         # Custom hook for todos (add/toggle/remove)
+ │   └─ useTodos.test.js    # Tests for the custom hook
+ │
+ ├─ context/
+ │   └─ TodosContext.js     # Context + Provider for global state (scalable)
+ │
+ ├─ App.js                  # Main component (uses TaskInput + TaskList)
+ ├─ App.test.js             # App-level tests
+ ├─ index.js                # Application entry point
+ ├─ setupTests.js           # Jest + React Testing Library setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Flow:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+App uses useTodos (custom hook) for managing todos.
 
-### `npm run eject`
+TaskInput allows adding tasks.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+TaskList renders tasks using TaskItem.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+TodosContext can provide todos globally if scaling is needed.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+React Hooks & Context API:
 
-## Learn More
+🔹 Hooks
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+useState → stores todos array
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+useCallback → memoizes add/toggle/remove functions
 
-### Code Splitting
+useTodos (custom hook) → encapsulates todos logic
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+🔹 Context API
 
-### Analyzing the Bundle Size
+TodosContext created with React.createContext()
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+TodosProvider wraps the app and shares todos + actions
 
-### Making a Progressive Web App
+Components consume context with useContext(TodosContext)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Removes the need for prop drilling and makes the app scalable
 
-### Advanced Configuration
+Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+ Add tasks with a button or Enter key
 
-### Deployment
+ Toggle completion (strike-through completed tasks)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+ Remove tasks from the list
 
-### `npm run build` fails to minify
+ Show “No tasks” when the list is empty
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+ Tested with Jest + React Testing Library (components + hook)
+
+ Reusable and modular components
+
+ Ready for deployment (Netlify/Vercel)
